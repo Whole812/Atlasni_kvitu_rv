@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>atlasni_kvitu_rv — квіти з атласних стрічок</title>
+<meta name="claude:search" content="Сайт-вітрина квітів з атласних стрічок: поминальні та святкові композиції, конструктор букета з повзунком кількості квітів і інструкція, як замовити.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=Alegreya+Sans:wght@400;500;800&display=swap">
+<style>:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;background:#141c18}a{color:#fff6ef}a:hover{color:#f0d9b5}</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl">
+<div style="font-family: 'Alegreya Sans', sans-serif; --a: {{ accent }}; --d: {{ dark }}; background: var(--d); color: #fff6ef; font-size: 19px; line-height: 1.5; min-height: 100%">
+  <div style="background: linear-gradient(118deg, var(--d) 0%, var(--a) 24%, var(--d) 41%, var(--d) 55%, var(--a) 76%, var(--d) 100%)">
+    <header style="max-width: 1160px; margin: 0 auto; padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px">
+      <button aria-label="Меню" onClick="{{ toggle }}" style="width: 52px; height: 52px; font-size: 28px; background: none; border: 1px solid #f0d9b5; border-radius: 50%; color: #fff6ef; cursor: pointer">☰</button>
+      <span style="font-family: 'Cormorant Garamond', serif; font-size: clamp(20px, 5.6vw, 38px); min-width: 0; overflow-wrap: anywhere">atlasni_kvitu_rv</span>
+      <a href="#order" style="padding: 10px 0">Замовити</a>
+    </header>
+    <div style="max-width: 1160px; margin: 0 auto; padding: 56px 24px 64px; text-align: center">
+      <h1 style="font-family: 'Cormorant Garamond', serif; font-size: 84px; line-height: 1; margin: 0 0 16px">{{ title }}</h1>
+      <p style="margin: 0 auto; max-width: 640px; font-size: 24px">Композиції для вшанування пам’яті для найрідніших</p>
+      <p style="margin: 22px 0 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px"><span style="border: 1px solid #f0d9b5; border-radius: 30px; padding: 8px 20px">Самовивіз: місто Рівне</span><span style="border: 1px solid #f0d9b5; border-radius: 30px; padding: 8px 20px">Доставка по Україні</span><span style="border: 1px solid #f0d9b5; border-radius: 30px; padding: 8px 20px">Термін виготовлення: 3–4 дні</span></p>
+    </div>
+  </div>
+  <sc-if value="{{ open }}">
+    <nav style="position: fixed; top: 0; bottom: 0; left: 0; width: 310px; box-sizing: border-box; padding: calc(24px + env(safe-area-inset-top, 0px)) 24px calc(24px + env(safe-area-inset-bottom, 0px)); background: var(--d); border-right: 1px solid #f0d9b5; box-shadow: 20px 0 60px rgba(0,0,0,.5); z-index: 5; display: flex; flex-direction: column; align-items: flex-start; gap: 14px">
+      <button aria-label="Закрити меню" onClick="{{ toggle }}" style="width: 48px; height: 48px; font-size: 30px; background: none; border: 0; color: #fff6ef; cursor: pointer">×</button>
+      <sc-for list="{{ menu }}" as="m"><button onClick="{{ m.go }}" style="{{ m.style }}">{{ m.label }}</button></sc-for>
+    </nav>
+  </sc-if>
+  <div style="max-width: 1160px; margin: 0 auto; padding: 40px 24px 56px; display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start; {{ bg }}">
+    <aside style="flex: 0 0 220px; display: flex; flex-direction: column; gap: 12px">
+      <sc-for list="{{ filters }}" as="f"><button onClick="{{ f.go }}" style="{{ f.style }}">{{ f.label }}</button><sc-if value="{{ f.colors }}"><div style="display: flex; flex-wrap: wrap; gap: 10px"><sc-for list="{{ swatches }}" as="c"><button onClick="{{ c.go }}" aria-label="{{ c.name }}" title="{{ c.name }}" aria-pressed="{{ c.on }}" style="{{ c.style }}">{{ c.mark }}</button></sc-for></div><sc-if value="{{ chosen }}"><p style="margin: 0 0 4px; font-size: 17px">Обрано: {{ chosen }}. Напишіть ці кольори в замовленні.</p></sc-if></sc-if></sc-for>
+      <sc-if value="{{ custom }}"><div style="margin-top: 12px; font-weight: 800">Колір стрічки</div>
+      <div style="display: flex; flex-wrap: wrap; gap: 10px"><sc-for list="{{ swatches }}" as="c"><button onClick="{{ c.go }}" aria-label="{{ c.name }}" title="{{ c.name }}" aria-pressed="{{ c.on }}" style="{{ c.style }}">{{ c.mark }}</button></sc-for></div>
+      <sc-if value="{{ chosen }}"><p style="margin: 4px 0 0; font-size: 17px">Обрано: {{ chosen }}. Напишіть ці кольори в замовленні.</p></sc-if></sc-if>
+    </aside>
+    <div style="flex: 1 1 420px">
+      <sc-if value="{{ catalog }}"><div style="display: flex; flex-wrap: wrap; gap: 28px">
+        <sc-for list="{{ items }}" as="p"><div onClick="{{ p.pick }}" style="flex: 1 1 230px; max-width: 320px; {{ p.cursor }}">
+          <sc-if value="{{ p.photos }}"><div style="position: relative"><div style="display: flex; overflow: hidden; aspect-ratio: 4 / 5; border-radius: 4px"><sc-for list="{{ p.photos }}" as="ph"><img data-gallery src="{{ ph }}" alt="Композиція з атласних троянд" style="flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover"></sc-for></div><sc-if value="{{ p.many }}"><button data-slide="-1" aria-label="Попереднє фото" style="position: absolute; left: 8px; top: calc(50% - 22px); width: 44px; height: 44px; border-radius: 50%; border: 1px solid #f0d9b5; background: rgba(0,0,0,.55); color: #fff; font-size: 26px; cursor: pointer">‹</button><button data-slide="1" aria-label="Наступне фото" style="position: absolute; right: 8px; top: calc(50% - 22px); width: 44px; height: 44px; border-radius: 50%; border: 1px solid #f0d9b5; background: rgba(0,0,0,.55); color: #fff; font-size: 26px; cursor: pointer">›</button></sc-if></div></sc-if><sc-if value="{{ p.noPhoto }}"><div data-picture-slot style="width: 100%; aspect-ratio: 3 / 4; border-radius: 4px; background: {{ p.art }}; display: flex; align-items: flex-end; justify-content: center">Фото</div></sc-if>
+          <div style="font-family: 'Cormorant Garamond', serif; font-size: 27px; margin-top: 14px">{{ p.name }}</div>
+          <div style="color: #f0d9b5">{{ p.price }}</div>
+          <sc-if value="{{ p.has }}"><button aria-expanded="{{ p.open }}" style="margin-top: 10px; min-height: 44px; padding: 8px 20px; border-radius: 30px; border: 1px solid #f0d9b5; background: transparent; color: #fff6ef; font: inherit; cursor: pointer">{{ p.label }}</button></sc-if>
+          <sc-if value="{{ p.open }}"><ul style="list-style: none; margin: 12px 0 0; padding: 0; font-size: 17px"><sc-for list="{{ p.rows }}" as="r"><li style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; padding: 6px 0; border-bottom: 1px solid rgba(240,217,181,.25)"><sc-if value="{{ r.plain }}"><span>{{ r.name }}</span><b style="white-space: nowrap">{{ r.cost }}</b></sc-if><sc-if value="{{ r.photo }}"><button onClick="{{ r.go }}" aria-expanded="{{ r.shown }}" style="flex: 1 1 100%; display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 44px; padding: 0; background: none; border: 0; color: inherit; font: inherit; text-align: left; cursor: pointer"><span style="text-decoration: underline; text-underline-offset: 3px">{{ r.name }} {{ r.arrow }}</span><b style="text-align: right">{{ r.cost }}</b></button></sc-if><sc-if value="{{ r.shown }}"><div style="flex: 0 0 100%"><img data-gallery src="{{ r.photo }}" alt="{{ r.name }}" style="display: block; width: 100%; border-radius: 4px"></div></sc-if></li></sc-for></ul><sc-if value="{{ p.cube }}"><p style="margin: 8px 0 0; font-size: 16px">Лампадки, свічки та фото обговорюються індивідуально.</p></sc-if></sc-if>
+        </div></sc-for>
+      </div></sc-if>
+      <sc-if value="{{ note }}"><p style="margin: 24px 0 0">{{ note }}</p></sc-if>
+      <sc-if value="{{ custom }}">
+        <div style="display: flex; flex-wrap: wrap; gap: 36px; align-items: center">
+                    <div style="position: relative; width: 100%; max-width: 420px; margin: 0 auto"><div style="display: flex; overflow: hidden; aspect-ratio: 4 / 5; border-radius: 4px; border: 1px solid #f0d9b5"><sc-for list="{{ gallery }}" as="g"><sc-if value="{{ g.src }}"><img data-gallery src="{{ g.src }}" alt="Букет під замовлення" style="flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover"></sc-if><sc-if value="{{ g.empty }}"><div style="flex: 0 0 100%; display: flex; align-items: center; justify-content: center">{{ g.empty }}</div></sc-if></sc-for></div><button data-slide="-1" aria-label="Попереднє фото" style="position: absolute; left: 8px; top: calc(50% - 22px); width: 44px; height: 44px; border-radius: 50%; border: 1px solid #f0d9b5; background: rgba(0,0,0,.55); color: #fff; font-size: 26px; cursor: pointer">‹</button><button data-slide="1" aria-label="Наступне фото" style="position: absolute; right: 8px; top: calc(50% - 22px); width: 44px; height: 44px; border-radius: 50%; border: 1px solid #f0d9b5; background: rgba(0,0,0,.55); color: #fff; font-size: 26px; cursor: pointer">›</button></div>
+          <div style="flex: 1 1 100%">
+            <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 16px"><sc-for list="{{ cells }}" as="q"><button onClick="{{ q.go }}" aria-pressed="{{ q.on }}" style="{{ q.style }}"><span style="display: block; font-family: 'Cormorant Garamond', serif; font-size: 60px; line-height: 1">{{ q.n }}</span><span style="display: block">{{ q.word }}</span><b style="display: block; margin-top: 8px; font-size: 24px">{{ q.price }} грн</b></button></sc-for></div>
+            <p style="font-size: 24px; font-weight: 800">Обрано: {{ qty }} {{ word }}, {{ total }} грн</p>
+            <a href="#order" style="display: inline-block; border: 1px solid #f0d9b5; padding: 14px 30px; text-decoration: none">Замовити такий</a>
+          </div>
+        </div>
+      </sc-if>
+    </div>
+  </div>
+  <section id="order" style="background: #fff6ef; color: #2a1a1e; padding: 56px 24px">
+    <div style="max-width: 1112px; margin: 0 auto">
+      <h2 style="font-family: 'Cormorant Garamond', serif; font-size: 46px; margin: 0 0 16px">Як замовити</h2>
+      <ol style="padding-left: 22px; max-width: 640px">
+        <li>Напишіть нам в Instagram або TikTok, яка квітка потрібна, якого кольору і на яку дату.</li>
+        <li>Ми відповімо, скільки коштуватиме і коли буде готово.</li>
+        <li>Виготовлення триває 3–4 дні. Самовивіз у Рівному або доставка по Україні.</li>
+      </ol>
+      <h3 style="font-family: 'Cormorant Garamond', serif; font-size: 32px; margin: 28px 0 8px">Умови замовлення</h3>
+      <p style="margin: 0 0 8px; max-width: 640px">Працюю з передоплатою 50% від суми або повною оплатою, оскільки це ручна робота.</p>
+      <p style="margin: 0; max-width: 640px">Щодо відправки: доставку оплачує отримувач, композицію пакують на пошті.</p>
+      <p style="margin: 24px 0 12px; font-weight: 800; font-size: 24px">Замовляйте тут:</p>
+      <p style="margin: 0; display: flex; flex-wrap: wrap; gap: 14px"><a href="https://www.instagram.com/atlasni_kvitu_rv" target="_blank" rel="noopener" style="background: #33071a; color: #fff6ef; border-radius: 30px; padding: 14px 28px; text-decoration: none; font-weight: 800">Instagram</a><a href="https://www.tiktok.com/@aniuta_569" target="_blank" rel="noopener" style="background: #33071a; color: #fff6ef; border-radius: 30px; padding: 14px 28px; text-decoration: none; font-weight: 800">TikTok</a></p>
+    </div>
+  </section>
+</div>
+</template>
+<script src="photos.js"></script>
+<script>
+const tpl = document.getElementById('tpl'), root = document.getElementById('app');
+const palette = [['Малиновий','#ad1466'],['Рожевий','#f7b6c2'],['Синій','#0f3fae'],['Жовтий','#f2d21f'],['Шоколадний','#3f241a'],['Карамельний','#b08055'],['Салатовий','#8ea81f'],['Смарагдовий','#12545a'],['Оливковий','#8b8a1e'],['Темно-червоний','#a30d27'],['Червоний','#d81f1c'],['Бордовий','#740c2b'],['Білий','#f7f7f3'],['Перламутрово-білий','#e4e1e7'],['Молочний','#efeadc'],['Чорний','#0b0b0b'],['Персиковий','#f0b48c'],['Пудровий','#ddcdc7'],['Світло-персиковий','#f8c9a0']];
+class DCLogic { setState(o) { Object.assign(this.state, o); if (!this.frame) this.frame = requestAnimationFrame(() => { this.frame = 0; draw(); }); } }
+class Component extends DCLogic {
+state = { pal: '', colors: [], open: false, section: 'memorial', shape: 'Куби', picked: '', wings: false, mode: 'stock', flower: 'Троянди', glitter: false, kind: 'bouquet', qty: 15 };
+renderVals() {
+const st = this.state;
+const btn = on => 'width: 100%; text-align: left; min-height: 52px; padding: 10px 20px; border-radius: 30px; font: inherit; cursor: pointer; border: 1px solid #f0d9b5; ' + (on ? 'background: #f0d9b5; color: #2a1a1e; font-weight: 800' : 'background: transparent; color: #fff6ef');
+const opt = (label, key, val) => ({ label, style: btn(st[key] === val), go: () => this.setState({ [key]: val }) });
+const memorial = st.section === 'memorial';
+const custom = !memorial && st.kind === 'bouquet' && st.mode === 'custom';
+const main = (label, key, val) => ({ label, style: btn(st[key] === val), colors: !custom && st[key] === val && st.pal === val, go: () => this.setState({ [key]: val, pal: st.pal === val ? '' : val }) });
+let filters = ['Куби', 'Циліндри', 'Плівка'].map(x => main(x, 'shape', x));
+if (!memorial) filters = [main('Букети', 'kind', 'bouquet'), main('Композиції в коробках', 'kind', 'box')].concat(st.kind === 'bouquet' ? [opt('Наявність', 'mode', 'stock'), opt('Під замовлення', 'mode', 'custom')] : []);
+if (custom) filters = filters.concat([opt('Троянди', 'flower', 'Троянди'), opt('Тюльпани', 'flower', 'Тюльпани')]);
+if (custom && st.flower === 'Троянди') filters = filters.concat([opt('Звичайні', 'glitter', false), opt('З блискітками', 'glitter', true)]);
+// ціна троянд: 51 = 2040 (блискітки 2300), 101 = 4000 (блискітки 4300)
+const n = Number(st.qty);
+const base = n <= 51 ? n * 40 : 2040 + (n - 51) * 39.2;
+const extra = st.glitter ? (n <= 51 ? n * 260 / 51 : 260 + (n - 51) * 0.8) : 0;
+const total = st.flower === 'Троянди' ? Math.round((base + extra) / 10) * 10 : n * 30;
+const prices = {
+'Куби': [['25×25 см (18д)', 2500], ['30×30 см (20д)', 3500], ['40×40 см (30д, до 50 троянд)', 5500]],
+'Циліндри': [['30×30 (18д)', 2500], ['35×35 (20д)', 3000]],
+'Плівка': [['16д, до 20 троянд', 700], ['18д, до 24 троянд', 900], ['20д, до 30 троянд', 1500]]
+};
+const colors = 'Кольори троянд, тюльпанів та коробки обирає замовник.';
+const notes = { 'Куби': 'Куб із прозорим дном. Чорне дно чи кришка, що знімається, обговорюється індивідуально. ', 'Циліндри': 'Циліндр прозорий. Чорне дно чи інші розміри обговорюються індивідуально. ', 'Плівка': '' };
+const price = q => {
+const list = st.flower === 'Тюльпани' ? [450, 650, 750, 950, 1050, 1550, 2250, 3030] : st.glitter ? [680, 950, 1150, 1400, 1580, 2300, 3380, 4500] : [600, 850, 1000, 1250, 1400, 2050, 3000, 4050];
+return list[[15, 21, 25, 31, 35, 51, 75, 101].indexOf(q)];
+};
+const word = q => { const f = st.flower === 'Тюльпани' ? ['тюльпан', 'тюльпани', 'тюльпанів'] : ['троянда', 'троянди', 'троянд']; return q % 10 === 1 && q % 100 !== 11 ? f[0] : q % 10 >= 2 && q % 10 <= 4 && (q % 100 < 12 || q % 100 > 14) ? f[1] : f[2]; };
+return {
+bg: custom && st.flower === 'Тюльпани' ? "background: linear-gradient(rgba(25,8,14,.65), rgba(25,8,14,.65)), url('" + PHOTOS.tulipBg + "') center top / max(100%, 500px) auto" : '',
+gallery: (() => {
+// кожне фото: { src, flower: 'Троянди', qty: 21, colors: ['Білий'] }
+const order = p => palette.findIndex(x => x[0] === p.colors[0]);
+const found = PHOTOS.custom.filter(p => p.flower === st.flower && (st.flower !== 'Троянди' || !!p.glitter === st.glitter) && (!p.qty || p.qty === n) && (!st.colors.length || p.colors[p.any ? 'some' : 'every'](c => st.colors.includes(c)))).sort((a, b) => order(a) - order(b));
+return found.length ? found.map(p => ({ src: p.src })) : [{ empty: n + ' ' + word(n) + (st.colors.length ? ', ' + st.colors.join(', ') : '') + ': фото скоро додамо' }];
+})(),
+cells: [15, 21, 25, 31, 35, 51, 75, 101].map(q => { const on = n === q; return { n: q, on, word: word(q), price: price(q), go: () => this.setState({ qty: q }), style: 'padding: 18px 10px; border-radius: 18px; border: 1px solid #f0d9b5; font: inherit; cursor: pointer; ' + (on ? 'background: #f0d9b5; color: #2a1a1e' : 'background: transparent; color: #fff6ef') }; }),
+swatches: palette.map(([name, hex]) => { const on = st.colors.includes(name); return { name, on, mark: on ? '✓' : '', go: e => { e.stopPropagation(); this.setState({ colors: on ? st.colors.filter(x => x !== name) : st.colors.concat(name) }); }, style: 'width: 44px; height: 44px; border-radius: 50%; cursor: pointer; font-size: 22px; font-weight: 800; color: #fff; text-shadow: 0 0 4px #000; background: ' + hex + '; border: ' + (on ? '3px solid #fff' : '1px solid #f0d9b5') }; }),
+chosen: st.colors.join(', '),
+stop: e => e.stopPropagation(),
+open: st.open,
+note: memorial ? notes[st.shape] + colors : st.kind === 'box' ? 'Склад і ціну композиції під замовлення уточнюйте під час замовлення.' : '',
+accent: memorial ? '#4b5f52' : '#b01c4c',
+dark: memorial ? '#141c18' : '#33071a',
+lead: memorial ? 'Стримані композиції на згадку про близьких.' : 'Яскраві квіти на день народження, весілля чи без приводу.',
+toggle: () => this.setState({ open: !st.open }),
+menu: [['memorial', 'Поминальні композиції'], ['holiday', 'Святкові композиції']].map(([k, label]) => ({ label, style: btn(st.section === k), go: () => this.setState({ section: k, open: false }) })),
+title: memorial ? 'Поминальні композиції' : 'Святкові композиції',
+filters,
+custom,
+catalog: !custom,
+items: (memorial ? (prices[st.shape] || []) : PHOTOS[st.kind === 'box' ? 'box' : 'stock'].map(p => [p.name, p.price, p.photos])).map(([name, cost, own], i) => {
+const c = memorial ? [['#e9e6dc', '#8d9a90'], ['#d8dde0', '#5d6c74'], ['#e6dccb', '#7c6f5c']][i] : [['#ff9cbc', '#a80f43'], ['#ffd1c2', '#c4483a'], ['#f3c4ee', '#7d2a86']][i];
+const cube = memorial && st.shape === 'Куби';
+const cyl = memorial && st.shape === 'Циліндри';
+const has = true;
+const open = has && st.picked === name;
+const rows = (memorial ? [['1 топер (надпис)', 'входить в ціну'], ['Наступний топер', '+70 грн'], ['Камінці', cyl ? '+300 грн' : name.startsWith('40') ? '+400 грн' : '+300 грн'], ['Янгол 13 см', '500 грн/шт']].slice(0, cube ? 4 : cyl ? 3 : 2) : [['Корона', '+300 грн'], ['Бантик з перлинок', '+200 грн'], ['Метелики', 'входять в ціну'], ['Трендові крила', 'індивідуально', PHOTOS.wings]]).map(([name, cost, photo]) => ({ name, cost, photo, plain: !photo, shown: !!photo && st.wings, arrow: st.wings ? '▴' : '▾', go: e => { e.stopPropagation(); this.setState({ wings: !st.wings }); } }));
+const photos = own || (memorial && PHOTOS[(st.shape === 'Плівка' ? 'p' : cyl ? 'c' : '') + name.slice(0, 2)]) || null;
+return { photos, many: photos && photos.length > 1, noPhoto: !photos, cube, has, open, rows, label: open ? 'Додатки ▴' : 'Додатки ▾', cursor: has ? 'cursor: pointer' : '', pick: has ? () => this.setState({ picked: open ? '' : name }) : null, name, price: cost ? cost + ' грн' : own ? 'Ціну уточнюйте' : '[ціна] грн', art: 'radial-gradient(circle at 50% 46%, transparent 34%, var(--d) 72%), repeating-radial-gradient(circle at 44% 50%, ' + c[0] + ' 0px, ' + c[1] + ' 17px, ' + c[0] + ' 19px), ' + c[1] };
+}),
+blooms: Array.from({ length: Number(st.qty) }, (_, i) => {
+const q = Number(st.qty), size = 92 / Math.sqrt(q), d = (46 - size / 2) * Math.sqrt((i + 0.5) / q), t = i * 2.39996;
+const tulip = st.flower === 'Тюльпани';
+const tint = st.colors.length ? ' c' + palette.findIndex(x => x[0] === st.colors[i % st.colors.length]) : '';
+return { cls: (tulip ? 'fl tulip' : 'fl rose') + tint, style: 'animation-delay: ' + Math.min(i, 50) * 8 + 'ms; position: absolute; width: ' + size + '%; height: ' + size + '%; left: ' + (50 + d * Math.cos(t) - size / 2) + '%; top: ' + (50 + d * Math.sin(t) - size / 2) + '%' };
+}),
+word: st.flower === 'Тюльпани' ? (st.qty % 10 === 1 && st.qty % 100 !== 11 ? 'тюльпан' : (st.qty % 10 >= 2 && st.qty % 10 <= 4 && (st.qty % 100 < 12 || st.qty % 100 > 14) ? 'тюльпани' : 'тюльпанів')) : (st.qty % 10 === 1 && st.qty % 100 !== 11 ? 'троянда' : (st.qty % 10 >= 2 && st.qty % 10 <= 4 && (st.qty % 100 < 12 || st.qty % 100 > 14) ? 'троянди' : 'троянд')),
+flower: st.flower,
+qty: st.qty,
+total: price(n),
+setQty: e => this.setState({ qty: e.target.value })
+};
+}
+}
+
+const get = (ctx, path) => path.trim().split('.').reduce((o, k) => o?.[k], ctx);
+const fill = (str, ctx) => str.replace(/\{\{(.*?)\}\}/g, (_, p) => get(ctx, p) ?? '');
+function build(node, ctx, out) {
+  if (node.nodeType === 3) return out.appendChild(document.createTextNode(fill(node.data, ctx)));
+  if (node.nodeType !== 1) return;
+  const tag = node.localName;
+  const hole = name => get(ctx, node.getAttribute(name).replace(/[{}]/g, ''));
+  if (tag === 'sc-if') { if (hole('value')) node.childNodes.forEach(c => build(c, ctx, out)); return; }
+  if (tag === 'sc-for') { hole('list').forEach(item => node.childNodes.forEach(c => build(c, { ...ctx, [node.getAttribute('as')]: item }, out))); return; }
+  const el = document.createElement(tag);
+  for (const { name, value } of node.attributes) {
+    if (name.startsWith('on')) el[name] = get(ctx, value.replace(/[{}]/g, ''));
+    else el.setAttribute(name, fill(value, ctx));
+  }
+  node.childNodes.forEach(c => build(c, ctx, el));
+  out.appendChild(el);
+}
+// оновлює лише те, що змінилось, щоб повзунок не "зривався"
+function patch(oldParent, newParent) {
+  const next = [...newParent.childNodes];
+  next.forEach((n, i) => {
+    const o = oldParent.childNodes[i];
+    if (!o) return oldParent.appendChild(n);
+    if (o.nodeName !== n.nodeName) return oldParent.replaceChild(n, o);
+    if (n.nodeType === 3) { if (o.data !== n.data) o.data = n.data; return; }
+    [...o.attributes].forEach(at => { if (!n.hasAttribute(at.name)) o.removeAttribute(at.name); });
+    [...n.attributes].forEach(at => { if (o.getAttribute(at.name) !== at.value) o.setAttribute(at.name, at.value); });
+    o.onclick = n.onclick; o.oninput = n.oninput; o.onchange = n.onchange;
+    patch(o, n);
+    if (o.tagName === 'INPUT') o.value = n.getAttribute('value');
+  });
+  while (oldParent.childNodes.length > next.length) oldParent.lastChild.remove();
+}
+// квіти: пелюстки намальовані в SVG
+const svg = body => 'url("data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="-50 -50 100 100">' + body + '</svg>') + '")';
+const grad = (id, a, b) => '<linearGradient id="' + id + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + a + '"/><stop offset="1" stop-color="' + b + '"/></linearGradient>';
+const petal = 'M0 8C-22 6-44-20-31-36C-21-49-8-43 0-47C8-43 21-49 31-36C44-20 22 6 0 8Z';
+const ring = (n, k, turn, g) => Array.from({ length: n }, (_, i) => '<g transform="rotate(' + (turn + i * 360 / n) + ') scale(' + k + ')"><path transform="translate(0 -1) scale(1.08)" d="' + petal + '" fill="#000" opacity=".22"/><path d="' + petal + '" fill="url(#' + g + ')" stroke="#6d0a2c" stroke-width="' + .7 / k + '"/><path d="M-27-35C-18-45-8-39 0-43C8-39 18-45 27-35" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="' + 1.6 / k + '" stroke-linecap="round"/></g>').join('');
+const rose = svg('<defs>' + grad('a', '#e8527f', '#8d0f3a') + grad('b', '#ff8fae', '#a5143f') + '</defs><g fill="#3f6b45"><path d="M0 0Q-48-14-48-44Q-16-46 0 0Z"/><path d="M0 0Q48 14 46 44Q14 46 0 0Z"/></g>' + ring(5, 1, 0, 'a') + ring(5, .84, 36, 'b') + ring(5, .68, 4, 'a') + ring(4, .53, 48, 'b') + ring(3, .39, 12, 'a') + ring(3, .27, 70, 'b') + '<path d="M-7 2C-9-9 8-11 9-1C10 8-3 10-4 2C-5-3 3-5 4 0" fill="none" stroke="#5c0724" stroke-width="2.5" stroke-linecap="round"/>');
+const tulipArt = svg('<defs>' + grad('c', '#ffb59c', '#c4352c') + grad('d', '#ffd9c4', '#e2604a') + '</defs><g fill="#4d7c4a"><path d="M-2 50Q-48 36-40-4Q-10 14 2 50Z"/><path d="M2 50Q46 38 42 4Q12 18-2 50Z"/></g><g stroke="#9c2a22" stroke-width="1"><path d="M0-46Q22-24 16 20L-16 20Q-22-24 0-46Z" fill="url(#c)"/><path d="M-27-36Q4-24 6 30Q-36 34-33 0Q-32-20-27-36Z" fill="url(#c)"/><path d="M27-36Q-4-24-6 30Q36 34 33 0Q32-20 27-36Z" fill="url(#c)"/><path d="M0-30Q28-6 20 20Q12 36 0 35Q-12 36-20 20Q-28-6 0-30Z" fill="url(#d)"/></g>');
+const css = document.createElement('style');
+css.textContent = '.fl{contain:layout style;animation:bloom .9s cubic-bezier(.16,1,.3,1) backwards}'
+  + '.fl::before{content:"";position:absolute;inset:-9%;background:center/contain no-repeat}'
+  + '.rose::before{background-image:' + rose + '}.tulip::before{background-image:' + tulipArt + '}'
+  + '#app [role=img]{animation:sway 6s ease-in-out infinite alternate;will-change:transform}'
+  + '@keyframes bloom{from{opacity:0;transform:scale(.5) rotate(-20deg)}}@keyframes sway{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}'
+  + '@media (prefers-reduced-motion:reduce){.fl,#app [role=img]{animation:none}}';
+// перефарбовані квіти для кожного кольору стрічки
+const mix = (hex, to, t) => '#' + [1, 3, 5].map(i => Math.round(parseInt(hex.slice(i, i + 2), 16) * (1 - t) + to * t).toString(16).padStart(2, '0')).join('');
+const tintRose = (art, h) => {
+  const map = { '#e8527f': mix(h, 255, .22), '#8d0f3a': mix(h, 0, .3), '#ff8fae': mix(h, 255, .42), '#a5143f': mix(h, 0, .12), '#6d0a2c': mix(h, 0, .5), '#5c0724': mix(h, 0, .55),
+    '#ffb59c': mix(h, 255, .3), '#c4352c': mix(h, 0, .15), '#ffd9c4': mix(h, 255, .45), '#e2604a': h, '#9c2a22': mix(h, 0, .45) };
+  return art.replace(/%23([0-9a-f]{6})/g, (m, c) => map['#' + c] ? '%23' + map['#' + c].slice(1) : m);
+};
+palette.forEach(([, hex], i) => { css.textContent += '.rose.c' + i + '::before{background-image:' + tintRose(rose, hex) + '}.tulip.c' + i + '::before{background-image:' + tintRose(tulipArt, hex) + '}'; });
+document.head.appendChild(css);
+// галерея на весь екран
+const viewer = document.createElement('dialog');
+viewer.setAttribute('aria-label', 'Галерея фото');
+viewer.style.cssText = 'width:100%;height:100%;max-width:100%;max-height:100%;margin:0;padding:0;border:0;background:rgba(0,0,0,.94);color:#fff';
+const arrow = 'position:absolute;width:52px;height:52px;border-radius:50%;border:1px solid #f0d9b5;background:rgba(0,0,0,.55);color:#fff;font-size:28px;cursor:pointer';
+viewer.innerHTML = '<img alt="Фото композиції" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain">'
+  + '<button data-step="-1" aria-label="Попереднє фото" style="' + arrow + ';left:10px;top:calc(50% - 26px)">‹</button>'
+  + '<button data-step="1" aria-label="Наступне фото" style="' + arrow + ';right:10px;top:calc(50% - 26px)">›</button>'
+  + '<button data-close aria-label="Закрити" style="' + arrow + ';right:10px;top:calc(10px + env(safe-area-inset-top, 0px))">×</button>'
+  + '<div style="position:absolute;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom, 0px));text-align:center"></div>';
+document.body.appendChild(viewer);
+let at = 0, list = [];
+const show = i => { at = (i + list.length) % list.length; viewer.querySelector('img').src = list[at]; viewer.querySelector('div').textContent = (at + 1) + ' / ' + list.length; };
+root.addEventListener('click', e => {
+  const slide = e.target.closest('[data-slide]');
+  if (slide) {
+    e.stopPropagation();
+    const strip = slide.parentNode.firstElementChild, count = strip.children.length;
+    const next = (Math.round(strip.scrollLeft / strip.clientWidth) + Number(slide.dataset.slide) + count) % count;
+    strip.scrollTo({ left: next * strip.clientWidth, behavior: 'smooth' });
+    return;
+  }
+  const img = e.target.closest('[data-gallery]');
+  if (!img) return;
+  e.stopPropagation();
+  list = [...img.parentNode.children].map(x => x.src);
+  viewer.querySelectorAll('[data-step]').forEach(b => b.hidden = list.length < 2);
+  show([...img.parentNode.children].indexOf(img));
+  viewer.showModal();
+}, true);
+viewer.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.step) show(at + Number(b.dataset.step)); else viewer.close(); });
+viewer.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') show(at - 1); if (e.key === 'ArrowRight') show(at + 1); });
+const app = new Component();
+function draw() {
+  const box = document.createElement('div');
+  tpl.content.childNodes.forEach(c => build(c, app.renderVals(), box));
+  patch(root, box);
+}
+draw();
+</script>
+</body>
+</html>
